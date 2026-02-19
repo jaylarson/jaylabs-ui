@@ -1,0 +1,301 @@
+.jl-datepicker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-family: var(--font-primary);
+  position: relative;
+}
+
+.jl-datepicker--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* Label */
+.jl-datepicker__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.jl-datepicker__required {
+  color: #EF4444;
+  margin-left: 2px;
+}
+
+/* Input wrapper */
+.jl-datepicker__input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: white;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.jl-datepicker__input-wrapper:hover {
+  border-color: #CBD5E1;
+}
+
+.jl-datepicker--open .jl-datepicker__input-wrapper {
+  border-color: var(--color-primary-blue);
+  box-shadow: 0 0 0 3px rgba(91, 141, 239, 0.1);
+}
+
+.jl-datepicker--error .jl-datepicker__input-wrapper {
+  border-color: #EF4444;
+}
+
+.jl-datepicker--disabled .jl-datepicker__input-wrapper {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #F8FAFC;
+}
+
+/* Size variants for input wrapper */
+.jl-datepicker--sm .jl-datepicker__input-wrapper {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-md);
+}
+
+.jl-datepicker--md .jl-datepicker__input-wrapper {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.jl-datepicker--lg .jl-datepicker__input-wrapper {
+  padding: var(--spacing-md) var(--spacing-md);
+  border-radius: var(--radius-xl);
+}
+
+/* Calendar icon */
+.jl-datepicker__calendar-icon {
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+/* Input */
+.jl-datepicker__input {
+  border: none;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-dark);
+  outline: none;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+
+.jl-datepicker__input::placeholder {
+  color: #94A3B8;
+}
+
+.jl-datepicker__input:disabled {
+  cursor: not-allowed;
+}
+
+.jl-datepicker--sm .jl-datepicker__input {
+  font-size: var(--font-size-xs);
+}
+
+.jl-datepicker--lg .jl-datepicker__input {
+  font-size: var(--font-size-base);
+}
+
+/* Clear button */
+.jl-datepicker__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 2px;
+  color: #94A3B8;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.jl-datepicker__clear:hover {
+  color: #EF4444;
+}
+
+/* Dropdown */
+.jl-datepicker__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  margin-top: var(--spacing-xs);
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-md);
+  min-width: 280px;
+  animation: jl-datepicker-fadeIn 150ms ease-out;
+}
+
+@keyframes jl-datepicker-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Nav */
+.jl-datepicker__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.jl-datepicker__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: #64748B;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.jl-datepicker__nav-btn:hover {
+  background: rgba(91, 141, 239, 0.08);
+  color: var(--color-primary-blue);
+}
+
+.jl-datepicker__month-year {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+/* Grid */
+.jl-datepicker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.jl-datepicker__day-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.jl-datepicker__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-dark);
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-primary);
+}
+
+.jl-datepicker__day:hover:not(:disabled) {
+  background: rgba(91, 141, 239, 0.08);
+  color: var(--color-primary-blue);
+}
+
+.jl-datepicker__day--empty {
+  cursor: default;
+}
+
+.jl-datepicker__day--today {
+  font-weight: 700;
+  color: var(--color-primary-blue);
+  position: relative;
+}
+
+.jl-datepicker__day--today::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--color-primary-blue);
+  border-radius: 50%;
+}
+
+.jl-datepicker__day--selected {
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 600;
+  box-shadow: var(--shadow-metallic);
+}
+
+.jl-datepicker__day--selected::after {
+  display: none;
+}
+
+.jl-datepicker__day--selected:hover:not(:disabled) {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.jl-datepicker__day--disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.jl-datepicker__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid #F1F5F9;
+}
+
+.jl-datepicker__today-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-primary-blue);
+  cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.jl-datepicker__today-btn:hover {
+  background: rgba(91, 141, 239, 0.08);
+}
+
+/* Error & helper text */
+.jl-datepicker__error {
+  font-size: var(--font-size-xs);
+  color: #EF4444;
+}
+
+.jl-datepicker__helper {
+  font-size: var(--font-size-xs);
+  color: #64748B;
+}

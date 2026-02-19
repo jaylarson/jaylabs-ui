@@ -1,0 +1,194 @@
+.jl-checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.jl-checkbox-label-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.jl-checkbox-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: white;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm), inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* Metallic shine effect */
+.jl-checkbox-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Sizes */
+.jl-checkbox-container--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.jl-checkbox-container--sm .jl-checkbox-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jl-checkbox-container--md {
+  width: 20px;
+  height: 20px;
+}
+
+.jl-checkbox-container--md .jl-checkbox-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jl-checkbox-container--lg {
+  width: 24px;
+  height: 24px;
+}
+
+.jl-checkbox-container--lg .jl-checkbox-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jl-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.jl-checkbox-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--transition-fast);
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover state */
+.jl-checkbox-label-wrapper:hover .jl-checkbox-container:not(.jl-checkbox-container--disabled) {
+  border-color: var(--color-primary-blue);
+}
+
+/* Focus state */
+.jl-checkbox:focus-visible + .jl-checkbox-icon {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: 2px;
+}
+
+.jl-checkbox-container:has(.jl-checkbox:focus-visible) {
+  border-color: var(--color-primary-blue);
+  box-shadow: var(--shadow-metallic), 0 0 0 3px rgba(91, 141, 239, 0.1);
+}
+
+/* Checked state */
+.jl-checkbox-container--checked {
+  background: var(--gradient-primary);
+  border-color: var(--color-primary-blue);
+  box-shadow: var(--shadow-metallic);
+}
+
+.jl-checkbox-container--checked .jl-checkbox-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Indeterminate state */
+.jl-checkbox-container--indeterminate {
+  background: var(--gradient-primary);
+  border-color: var(--color-primary-blue);
+  box-shadow: var(--shadow-metallic);
+}
+
+.jl-checkbox-container--indeterminate .jl-checkbox-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Label text */
+.jl-checkbox-label {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  color: #0F172A;
+  line-height: 1.5;
+  padding-top: 1px;
+}
+
+.jl-checkbox-container--sm + .jl-checkbox-label {
+  font-size: var(--font-size-sm);
+}
+
+.jl-checkbox-container--lg + .jl-checkbox-label {
+  font-size: var(--font-size-lg);
+}
+
+/* Error State */
+.jl-checkbox-container--error {
+  border-color: #EF4444;
+  background: rgba(239, 68, 68, 0.02);
+}
+
+.jl-checkbox-container--error.jl-checkbox-container--checked,
+.jl-checkbox-container--error.jl-checkbox-container--indeterminate {
+  background: #EF4444;
+  border-color: #EF4444;
+}
+
+.jl-checkbox-error {
+  font-size: var(--font-size-sm);
+  color: #EF4444;
+  font-weight: 500;
+  margin-left: calc(20px + var(--spacing-sm));
+}
+
+/* Helper Text */
+.jl-checkbox-helper {
+  font-size: var(--font-size-sm);
+  color: #64748B;
+  margin-left: calc(20px + var(--spacing-sm));
+}
+
+/* Disabled State */
+.jl-checkbox-container--disabled {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jl-checkbox-container--disabled::before {
+  display: none;
+}
+
+.jl-checkbox-label-wrapper:has(.jl-checkbox-container--disabled) {
+  cursor: not-allowed;
+}
+
+.jl-checkbox-label-wrapper:has(.jl-checkbox-container--disabled) .jl-checkbox-label {
+  color: #94A3B8;
+}

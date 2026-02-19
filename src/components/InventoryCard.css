@@ -1,0 +1,155 @@
+/* OrganizedMe InventoryCard — personal inventory management */
+.jl-inventory-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  font-family: var(--font-primary);
+  transition: all var(--transition-normal);
+}
+
+.jl-inventory-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Image */
+.jl-inventory-card__image {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+.jl-inventory-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.jl-inventory-card:hover .jl-inventory-card__image img {
+  transform: scale(1.05);
+}
+
+/* Content */
+.jl-inventory-card__content {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.jl-inventory-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.jl-inventory-card__category {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-blue);
+}
+
+.jl-inventory-card__name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 2px 0 0;
+}
+
+/* Favorite */
+.jl-inventory-card__favorite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: #CBD5E1;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.jl-inventory-card__favorite:hover {
+  color: #EF4444;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.jl-inventory-card__favorite--active {
+  color: #EF4444;
+}
+
+/* Details */
+.jl-inventory-card__details {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.jl-inventory-card__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  color: #64748B;
+}
+
+.jl-inventory-card__detail svg {
+  color: #94A3B8;
+}
+
+/* Footer */
+.jl-inventory-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.jl-inventory-card__condition {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+}
+
+.jl-inventory-card__condition--new {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+.jl-inventory-card__condition--good {
+  background: rgba(91, 141, 239, 0.1);
+  color: var(--color-primary-blue);
+}
+
+.jl-inventory-card__condition--fair {
+  background: rgba(245, 158, 11, 0.1);
+  color: #F59E0B;
+}
+
+.jl-inventory-card__condition--poor {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+.jl-inventory-card__tag {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  background: #F1F5F9;
+  color: #64748B;
+  border-radius: var(--radius-sm);
+}

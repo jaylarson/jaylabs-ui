@@ -1,0 +1,104 @@
+.jl-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.jl-tooltip {
+  position: absolute;
+  z-index: 999;
+  padding: 6px 12px;
+  background: #1E293B;
+  color: white;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  box-shadow: var(--shadow-lg);
+}
+
+.jl-tooltip--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.jl-tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #1E293B;
+  transform: rotate(45deg);
+}
+
+/* Positions */
+.jl-tooltip--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform-origin: bottom center;
+}
+.jl-tooltip--top.jl-tooltip--visible {
+  transform: translateX(-50%) scale(1);
+}
+.jl-tooltip--top {
+  transform: translateX(-50%) scale(0.95);
+}
+.jl-tooltip--top .jl-tooltip__arrow {
+  bottom: -4px;
+  left: 50%;
+  margin-left: -4px;
+}
+
+.jl-tooltip--bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform-origin: top center;
+}
+.jl-tooltip--bottom.jl-tooltip--visible {
+  transform: translateX(-50%) scale(1);
+}
+.jl-tooltip--bottom {
+  transform: translateX(-50%) scale(0.95);
+}
+.jl-tooltip--bottom .jl-tooltip__arrow {
+  top: -4px;
+  left: 50%;
+  margin-left: -4px;
+}
+
+.jl-tooltip--left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform-origin: right center;
+}
+.jl-tooltip--left.jl-tooltip--visible {
+  transform: translateY(-50%) scale(1);
+}
+.jl-tooltip--left {
+  transform: translateY(-50%) scale(0.95);
+}
+.jl-tooltip--left .jl-tooltip__arrow {
+  right: -4px;
+  top: 50%;
+  margin-top: -4px;
+}
+
+.jl-tooltip--right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform-origin: left center;
+}
+.jl-tooltip--right.jl-tooltip--visible {
+  transform: translateY(-50%) scale(1);
+}
+.jl-tooltip--right {
+  transform: translateY(-50%) scale(0.95);
+}
+.jl-tooltip--right .jl-tooltip__arrow {
+  left: -4px;
+  top: 50%;
+  margin-top: -4px;
+}

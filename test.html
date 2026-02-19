@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JayLabs UI Test</title>
+  <link rel="stylesheet" href="dist/index.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1a1f3a 0%, #2d1b4e 50%, #1a1f3a 100%);
+      background-image: url('https://use.dopedash.app/backgrounds/Background-2-1024x682.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      min-height: 100vh;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26, 31, 58, 0.7);
+      z-index: -1;
+    }
+    
+    .section {
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .section h2 {
+      margin-top: 0;
+      color: #1E293B;
+      font-family: 'Avenir Next', sans-serif;
+    }
+    .component-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    /* Main heading */
+    h1 {
+      background: linear-gradient(135deg, #5B8DEF 0%, #7B68EE 50%, #9B7EDE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 30px rgba(91, 141, 239, 0.3);
+      font-family: 'Avenir Next', sans-serif;
+    }
+    
+    /* Tab panel content styling */
+    .jl-tab-panel {
+      padding: 2rem;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      min-height: 200px;
+    }
+    
+    .app-content {
+      text-align: center;
+    }
+    
+    .app-content h3 {
+      color: #1E293B;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>JayLabs UI Component Library</h1>
+  
+  <div class="section">
+    <h2>Tabbed Interface - Your Apps</h2>
+    <div class="jl-tabs jl-tabs--pills jl-tabs--md jl-tabs--full-width" role="tablist" id="tabs-default">
+      <button type="button" role="tab" class="jl-tab jl-tab--active" data-tab="dopedash">
+        <span class="jl-tab__label">DopeDash</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab="organizedme">
+        <span class="jl-tab__label">OrganizedMe</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab="mightymailer">
+        <span class="jl-tab__label">MightyMailer</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab="calleriq">
+        <span class="jl-tab__label">CallerIQ</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab jl-tab--disabled" data-tab="assistant">
+        <span class="jl-tab__label">Personal Assistant</span>
+        <span class="jl-tab__badge">Soon</span>
+      </button>
+    </div>
+    
+    <div class="jl-tab-panel jl-tab-panel--active" data-panel="dopedash">
+      <div class="app-content">
+        <h3>🎮 DopeDash</h3>
+        <p>Gamified task management for neurodivergent users</p>
+        <div class="jl-card jl-card--gradient jl-card--padding-md jl-card--hoverable" style="max-width: 400px; margin: 1rem auto; text-align: left;">
+          <div class="jl-card__content">
+            <div class="jl-card__header">
+              <strong>Sample Task</strong>
+            </div>
+            <div class="jl-card__body">
+              Complete the quarterly report
+            </div>
+            <div class="jl-card__footer">
+              <span style="color: #10B981; font-weight: 600;">✓ 50 XP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="jl-tab-panel" data-panel="organizedme">
+      <div class="app-content">
+        <h3>📦 OrganizedMe</h3>
+        <p>Personal inventory management system</p>
+        <div class="jl-card jl-card--elevated jl-card--padding-md jl-card--hoverable" style="max-width: 400px; margin: 1rem auto; text-align: left;">
+          <div class="jl-card__content">
+            <div class="jl-card__header">
+              <strong>Kitchen Items</strong>
+            </div>
+            <div class="jl-card__body">
+              Coffee Maker - Location: Counter<br>
+              Quantity: 1
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="jl-tab-panel" data-panel="mightymailer">
+      <div class="app-content">
+        <h3>✉️ MightyMailer</h3>
+        <p>Journalist outreach and email automation</p>
+        <div class="jl-card jl-card--gradient jl-card--padding-md jl-card--hoverable" style="max-width: 400px; margin: 1rem auto; text-align: left;">
+          <div class="jl-card__content">
+            <div class="jl-card__header">
+              <strong>Campaign: Book Launch</strong>
+            </div>
+            <div class="jl-card__body">
+              Status: Active<br>
+              Sent: 127 | Opens: 45
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="jl-tab-panel" data-panel="calleriq">
+      <div class="app-content">
+        <h3>📞 CallerIQ</h3>
+        <p>Phone number research and caller identification</p>
+        <div class="jl-card jl-card--elevated jl-card--padding-md jl-card--hoverable" style="max-width: 400px; margin: 1rem auto; text-align: left;">
+          <div class="jl-card__content">
+            <div class="jl-card__header">
+              <strong>Incoming Call</strong>
+            </div>
+            <div class="jl-card__body">
+              (555) 123-4567<br>
+              Type: Business
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="jl-tab-panel" data-panel="assistant">
+      <div class="app-content">
+        <h3>🤖 Personal Assistant</h3>
+        <p>Coming soon...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Tab Styles Comparison</h2>
+    <h3 style="margin-top: 2rem;">Default (Underline) Style</h3>
+    <div class="jl-tabs jl-tabs--default jl-tabs--md" role="tablist" id="tabs-underline">
+      <button type="button" role="tab" class="jl-tab jl-tab--active" data-tab-style="u1">
+        <span class="jl-tab__label">Overview</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab-style="u2">
+        <span class="jl-tab__label">Analytics</span>
+        <span class="jl-tab__badge">12</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab-style="u3">
+        <span class="jl-tab__label">Settings</span>
+      </button>
+    </div>
+    
+    <div class="jl-tab-panel jl-tab-panel--active" data-panel-style="u1" style="background: #f8fafc; margin-bottom: 2rem;">
+      <p>Default style with underline indicator</p>
+    </div>
+    <div class="jl-tab-panel" data-panel-style="u2" style="background: #f8fafc; margin-bottom: 2rem;">
+      <p>Analytics content</p>
+    </div>
+    <div class="jl-tab-panel" data-panel-style="u3" style="background: #f8fafc; margin-bottom: 2rem;">
+      <p>Settings content</p>
+    </div>
+    
+    <h3 style="margin-top: 2rem;">Underline Style</h3>
+    <div class="jl-tabs jl-tabs--underline jl-tabs--md" role="tablist" id="tabs-minimal">
+      <button type="button" role="tab" class="jl-tab jl-tab--active" data-tab-minimal="m1">
+        <span class="jl-tab__label">Tab One</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab-minimal="m2">
+        <span class="jl-tab__label">Tab Two</span>
+      </button>
+      <button type="button" role="tab" class="jl-tab" data-tab-minimal="m3">
+        <span class="jl-tab__label">Tab Three</span>
+      </button>
+    </div>
+    
+    <div class="jl-tab-panel jl-tab-panel--active" data-panel-minimal="m1" style="background: #f8fafc;">
+      <p>Minimal underline style</p>
+    </div>
+    <div class="jl-tab-panel" data-panel-minimal="m2" style="background: #f8fafc;">
+      <p>Content two</p>
+    </div>
+    <div class="jl-tab-panel" data-panel-minimal="m3" style="background: #f8fafc;">
+      <p>Content three</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Buttons</h2>
+    <div class="component-row">
+      <button class="jl-button jl-button--primary jl-button--md">Primary Button</button>
+      <button class="jl-button jl-button--secondary jl-button--md">Secondary Button</button>
+      <button class="jl-button jl-button--outline jl-button--md">Outline Button</button>
+      <button class="jl-button jl-button--ghost jl-button--md">Ghost Button</button>
+      <button class="jl-button jl-button--gradient jl-button--md">Gradient Button</button>
+    </div>
+    <div class="component-row">
+      <button class="jl-button jl-button--primary jl-button--sm">Small</button>
+      <button class="jl-button jl-button--primary jl-button--md">Medium</button>
+      <button class="jl-button jl-button--primary jl-button--lg">Large</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Cards</h2>
+    <div class="component-row">
+      <div class="jl-card jl-card--default jl-card--padding-md jl-card--hoverable" style="width: 300px;">
+        <div class="jl-card__content">
+          <div class="jl-card__header">
+            <h3 style="margin: 0;">Default Card</h3>
+          </div>
+          <div class="jl-card__body">
+            <p>This is a default card with crisp edges and rounded corners.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="jl-card jl-card--elevated jl-card--padding-md jl-card--hoverable" style="width: 300px;">
+        <div class="jl-card__content">
+          <div class="jl-card__header">
+            <h3 style="margin: 0;">Elevated Card</h3>
+          </div>
+          <div class="jl-card__body">
+            <p>This card has more shadow for depth.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="jl-card jl-card--gradient jl-card--padding-md jl-card--hoverable" style="width: 300px;">
+        <div class="jl-card__content">
+          <div class="jl-card__header">
+            <h3 style="margin: 0;">Gradient Card</h3>
+          </div>
+          <div class="jl-card__body">
+            <p>This card has a gradient border.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab functionality for main app tabs
+    const defaultTabs = document.querySelectorAll('#tabs-default .jl-tab');
+    const defaultPanels = document.querySelectorAll('[data-panel]');
+    
+    defaultTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('jl-tab--disabled')) return;
+        
+        const targetPanel = tab.getAttribute('data-tab');
+        
+        defaultTabs.forEach(t => t.classList.remove('jl-tab--active'));
+        tab.classList.add('jl-tab--active');
+        
+        defaultPanels.forEach(panel => {
+          if (panel.getAttribute('data-panel') === targetPanel) {
+            panel.classList.add('jl-tab-panel--active');
+          } else {
+            panel.classList.remove('jl-tab-panel--active');
+          }
+        });
+      });
+    });
+    
+    // Tab functionality for underline style
+    const underlineTabs = document.querySelectorAll('#tabs-underline .jl-tab');
+    const underlinePanels = document.querySelectorAll('[data-panel-style]');
+    
+    underlineTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetPanel = tab.getAttribute('data-tab-style');
+        
+        underlineTabs.forEach(t => t.classList.remove('jl-tab--active'));
+        tab.classList.add('jl-tab--active');
+        
+        underlinePanels.forEach(panel => {
+          if (panel.getAttribute('data-panel-style') === targetPanel) {
+            panel.classList.add('jl-tab-panel--active');
+          } else {
+            panel.classList.remove('jl-tab-panel--active');
+          }
+        });
+      });
+    });
+    
+    // Tab functionality for minimal style
+    const minimalTabs = document.querySelectorAll('#tabs-minimal .jl-tab');
+    const minimalPanels = document.querySelectorAll('[data-panel-minimal]');
+    
+    minimalTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetPanel = tab.getAttribute('data-tab-minimal');
+        
+        minimalTabs.forEach(t => t.classList.remove('jl-tab--active'));
+        tab.classList.add('jl-tab--active');
+        
+        minimalPanels.forEach(panel => {
+          if (panel.getAttribute('data-panel-minimal') === targetPanel) {
+            panel.classList.add('jl-tab-panel--active');
+          } else {
+            panel.classList.remove('jl-tab-panel--active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "name": "@jaylabs/ui",
+  "version": "0.1.0",
+  "description": "A premium React component library with a Soft Metallic design system. 22 production-ready components with TypeScript, accessibility, and zero CSS-in-JS dependencies.",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "typescript",
+    "accessible",
+    "metallic",
+    "gradient",
+    "navbar",
+    "sidebar",
+    "modal",
+    "datepicker",
+    "form",
+    "card",
+    "tabs",
+    "jaylabs"
+  ],
+  "author": "Jay Larson <jay@jaylabs.dev>",
+  "license": "MIT",
+  "homepage": "https://organized.tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaylabs/ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jaylabs/ui/issues"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-typescript": "^11.1.5",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "rollup": "^4.9.1",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "rollup-plugin-postcss": "^4.0.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "clsx": "^2.0.0"
+  }
+}

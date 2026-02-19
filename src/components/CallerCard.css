@@ -1,0 +1,216 @@
+/* CallerIQ CallerCard — phone number research */
+.jl-caller-card {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-primary);
+  transition: all var(--transition-normal);
+}
+
+.jl-caller-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Type-based top border */
+.jl-caller-card--spam,
+.jl-caller-card--scam {
+  border-top: 3px solid #EF4444;
+}
+
+.jl-caller-card--business {
+  border-top: 3px solid var(--color-primary-blue);
+}
+
+.jl-caller-card--person {
+  border-top: 3px solid #10B981;
+}
+
+.jl-caller-card--unknown {
+  border-top: 3px solid #94A3B8;
+}
+
+/* Icon area */
+.jl-caller-card__icon-area {
+  flex-shrink: 0;
+}
+
+.jl-caller-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+}
+
+.jl-caller-card__icon--person {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+.jl-caller-card__icon--business {
+  background: rgba(91, 141, 239, 0.1);
+  color: var(--color-primary-blue);
+}
+
+.jl-caller-card__icon--spam,
+.jl-caller-card__icon--scam {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+.jl-caller-card__icon--unknown {
+  background: #F1F5F9;
+  color: #94A3B8;
+}
+
+/* Content */
+.jl-caller-card__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.jl-caller-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.jl-caller-card__number {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.jl-caller-card__type {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+}
+
+.jl-caller-card__type--person {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+.jl-caller-card__type--business {
+  background: rgba(91, 141, 239, 0.1);
+  color: var(--color-primary-blue);
+}
+
+.jl-caller-card__type--spam,
+.jl-caller-card__type--scam {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+.jl-caller-card__type--unknown {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.jl-caller-card__name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: #475569;
+}
+
+/* Details */
+.jl-caller-card__details {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.jl-caller-card__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--font-size-xs);
+  color: #64748B;
+}
+
+/* Risk */
+.jl-caller-card__risk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xs);
+}
+
+.jl-caller-card__risk {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 1;
+}
+
+.jl-caller-card__risk-bar {
+  flex: 1;
+  height: 4px;
+  background: #F1F5F9;
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 120px;
+}
+
+.jl-caller-card__risk-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width var(--transition-normal);
+}
+
+.jl-caller-card__risk-fill--low {
+  background: #10B981;
+}
+
+.jl-caller-card__risk-fill--medium {
+  background: #F59E0B;
+}
+
+.jl-caller-card__risk-fill--high {
+  background: #F97316;
+}
+
+.jl-caller-card__risk-fill--critical {
+  background: #EF4444;
+}
+
+.jl-caller-card__risk-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.jl-caller-card__risk-label--low {
+  color: #10B981;
+}
+
+.jl-caller-card__risk-label--medium {
+  color: #F59E0B;
+}
+
+.jl-caller-card__risk-label--high {
+  color: #F97316;
+}
+
+.jl-caller-card__risk-label--critical {
+  color: #EF4444;
+}
+
+.jl-caller-card__reports {
+  font-size: var(--font-size-xs);
+  color: #94A3B8;
+  flex-shrink: 0;
+}
