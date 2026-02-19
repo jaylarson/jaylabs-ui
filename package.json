@@ -45,10 +45,10 @@
   "homepage": "https://organized.tools",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jaylabs/ui.git"
+    "url": "https://github.com/jaylarson/jaylabs-ui.git"
   },
   "bugs": {
-    "url": "https://github.com/jaylabs/ui/issues"
+    "url": "https://github.com/jaylarson/jaylabs-ui/issues"
   },
   "peerDependencies": {
     "react": "^18.0.0",
